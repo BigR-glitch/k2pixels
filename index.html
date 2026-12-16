@@ -1,1450 +1,382 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>K2PIXELS — Fine Art Photography</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Jost:wght@200;300;400;500&family=Abril+Fatface&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2PIXELS | Photography in Ghana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root {
-  --obsidian: #080808;
-  --obsidian2: #0f0f0f;
-  --obsidian3: #161616;
-  --ivory: #f8f3ec;
-  --ivory2: #ede6d8;
-  --champagne: #d4af6e;
-  --champagne-lt: #e8cfa0;
-  --champagne-dk: #a8883d;
-  --blush: #c9937a;
-  --sage: #8a9e8f;
-  --muted: #6a6258;
-  --text: #ccc5b8;
-  --text-dim: #7a7268;
-  --white: #ffffff;
-  --transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Jost', sans-serif;
-  background: var(--obsidian);
-  color: var(--text);
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/* ── CUSTOM CURSOR ── */
-.cursor {
-  position: fixed; width: 8px; height: 8px;
-  background: var(--champagne); border-radius: 50%;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
-}
-.cursor-ring {
-  position: fixed; width: 36px; height: 36px;
-  border: 1px solid rgba(212,175,110,0.5); border-radius: 50%;
-  pointer-events: none; z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s var(--transition), width 0.4s, height 0.4s;
-}
-body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 16px; height: 16px; }
-body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 52px; height: 52px; border-color: var(--champagne); }
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.6rem 4rem;
-  transition: all 0.5s var(--transition);
-}
-nav::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(8,8,8,0.92), transparent);
-  opacity: 0; transition: opacity 0.4s;
-  pointer-events: none;
-}
-nav.scrolled::before { opacity: 1; }
-nav.scrolled { padding: 1rem 4rem; }
-
-.nav-logo {
-  font-family: 'Playfair Display', serif;
-  text-decoration: none;
-  position: relative; z-index: 1;
-  display: inline-flex; flex-direction: column; line-height: 1;
-  gap: 2px;
-}
-.nav-logo .logo-the {
-  font-size: 0.52rem; letter-spacing: 0.48em; text-transform: uppercase;
-  color: var(--champagne); font-style: normal; font-weight: 400;
-  font-family: 'Jost', sans-serif;
-}
-.nav-logo .logo-main {
-  font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em;
-  color: var(--ivory); font-style: normal; line-height: 1;
-}
-.nav-logo .logo-main em {
-  font-style: italic; color: var(--champagne); font-weight: 300;
-}
-.nav-logo .logo-sub {
-  font-size: 0.48rem; letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--text-dim); font-family: 'Jost', sans-serif; font-weight: 300;
-}
-
-.nav-center {
-  display: flex; gap: 3rem; list-style: none;
-  position: absolute; left: 50%; transform: translateX(-50%);
-}
-.nav-center a {
-  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 400;
-  color: var(--text-dim); text-decoration: none; transition: color 0.3s;
-  position: relative; padding-bottom: 4px;
-}
-.nav-center a::after {
-  content: ''; position: absolute; bottom: 0; left: 50%; right: 50%;
-  height: 1px; background: var(--champagne); transition: left 0.3s, right 0.3s;
-}
-.nav-center a:hover, .nav-center a.active { color: var(--champagne); }
-.nav-center a:hover::after, .nav-center a.active::after { left: 0; right: 0; }
-
-.nav-right { display: flex; align-items: center; gap: 1.5rem; }
-.nav-btn {
-  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
-  border: 1px solid rgba(212,175,110,0.4); color: var(--champagne);
-  padding: 0.6rem 1.6rem; text-decoration: none; transition: all 0.3s; border-radius: 1px;
-}
-.nav-btn:hover { background: var(--champagne); color: var(--obsidian); border-color: var(--champagne); }
-
-.hamburger { display: none; flex-direction: column; gap: 6px; cursor: none; z-index: 1; }
-.hamburger span { width: 28px; height: 1px; background: var(--champagne); display: block; transition: all 0.3s; }
-
-/* ── MOBILE MENU ── */
-.mobile-nav {
-  display: none; position: fixed; inset: 0; z-index: 490;
-  background: var(--obsidian);
-  flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
-}
-.mobile-nav.open { display: flex; }
-.mobile-nav a {
-  font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 300;
-  color: var(--ivory); text-decoration: none; letter-spacing: 0.04em;
-  transition: color 0.2s; position: relative;
-}
-.mobile-nav a:hover { color: var(--champagne); }
-
-/* ── SECTIONS ── */
-section { display: none; min-height: 100vh; }
-section.active { display: block; }
-#home { display: none; padding: 0; }
-#home.active { display: block; }
-
-/* ════════════════════════════
-   HERO
-════════════════════════════ */
-.hero {
-  position: relative; height: 100vh; overflow: hidden;
-  display: flex; align-items: flex-end; justify-content: flex-start;
-}
-
-.hero-slides {
-  position: absolute; inset: 0;
-}
-.hero-slide {
-  position: absolute; inset: 0;
-  background-size: cover; background-position: center;
-  opacity: 0; transition: opacity 1.8s var(--transition);
-  transform: scale(1.08);
-  animation: none;
-}
-.hero-slide.active {
-  opacity: 1;
-  animation: heroKen 18s ease-in-out forwards;
-}
-@keyframes heroKen {
-  from { transform: scale(1.08); }
-  to { transform: scale(1.0); }
-}
-
-/* Hero slides backgrounds */
-.hero-slide:nth-child(1) { background-image: linear-gradient(135deg, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.15) 100%), url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=1800&q=85'); }
-.hero-slide:nth-child(2) { background-image: linear-gradient(135deg, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.15) 100%), url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1800&q=85'); }
-.hero-slide:nth-child(3) { background-image: linear-gradient(135deg, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.15) 100%), url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=85'); }
-.hero-slide:nth-child(4) { background-image: linear-gradient(135deg, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.15) 100%), url('https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1800&q=85'); }
-
-.hero-vignette {
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(8,8,8,0.7) 100%);
-  pointer-events: none; z-index: 1;
-}
-.hero-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 50%);
-  z-index: 1;
-}
-
-.hero-noise {
-  position: absolute; inset: 0; z-index: 2; opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 220px; pointer-events: none;
-}
-
-.hero-content {
-  position: relative; z-index: 3;
-  padding: 0 5rem 6rem;
-  max-width: 800px;
-}
-
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 1rem;
-  font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--champagne); margin-bottom: 2rem;
-  animation: slideRight 1.2s 0.3s var(--transition) both;
-}
-.hero-tag::before {
-  content: ''; display: block; width: 40px; height: 1px; background: var(--champagne);
-}
-
-.hero-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(3.5rem, 8vw, 7.5rem);
-  font-weight: 300; line-height: 1.05; color: var(--ivory);
-  margin-bottom: 1.8rem; letter-spacing: -0.01em;
-  animation: slideRight 1.2s 0.5s var(--transition) both;
-}
-.hero-title em { font-style: italic; color: var(--champagne); }
-.hero-title .line2 { display: block; padding-left: 4rem; }
-
-.hero-sub {
-  font-size: 1rem; font-weight: 300; color: var(--text-dim); line-height: 1.8;
-  max-width: 420px; margin-bottom: 3rem;
-  animation: slideRight 1.2s 0.7s var(--transition) both;
-}
-
-.hero-btns {
-  display: flex; gap: 1.2rem; flex-wrap: wrap;
-  animation: slideRight 1.2s 0.9s var(--transition) both;
-}
-.btn-primary {
-  padding: 1rem 2.8rem; background: var(--champagne); color: var(--obsidian);
-  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
-  border: none; border-radius: 1px; cursor: none; text-decoration: none; display: inline-block;
-  transition: all 0.3s var(--transition);
-}
-.btn-primary:hover { background: var(--champagne-lt); transform: translateY(-3px); box-shadow: 0 16px 32px rgba(212,175,110,0.25); }
-.btn-outline {
-  padding: 1rem 2.8rem; background: transparent;
-  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 400;
-  border: 1px solid rgba(248,243,236,0.25); color: var(--ivory); border-radius: 1px;
-  cursor: none; text-decoration: none; display: inline-block; transition: all 0.3s;
-}
-.btn-outline:hover { border-color: var(--champagne); color: var(--champagne); }
-
-.hero-counter {
-  position: absolute; right: 4rem; bottom: 6rem; z-index: 3;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;
-}
-.hero-dots { display: flex; gap: 8px; }
-.hero-dot {
-  width: 20px; height: 2px; background: rgba(248,243,236,0.25);
-  cursor: none; transition: all 0.3s;
-}
-.hero-dot.active { width: 40px; background: var(--champagne); }
-
-@keyframes slideRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ── STATS BAR ── */
-.stats-strip {
-  background: var(--obsidian2); border-top: 1px solid rgba(212,175,110,0.1);
-  display: flex; justify-content: center;
-}
-.stats-strip-inner { display: flex; flex-wrap: wrap; }
-.stat-item {
-  padding: 3rem 5rem; text-align: center;
-  border-right: 1px solid rgba(212,175,110,0.08); position: relative;
-}
-.stat-item:last-child { border-right: none; }
-.stat-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem; font-weight: 300; color: var(--champagne);
-  display: block; line-height: 1; margin-bottom: 0.6rem;
-}
-.stat-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-dim); }
-
-/* ── MARQUEE ── */
-.marquee-section {
-  overflow: hidden; border-top: 1px solid rgba(212,175,110,0.08);
-  border-bottom: 1px solid rgba(212,175,110,0.08);
-  background: var(--obsidian3); padding: 1.2rem 0;
-}
-.marquee-track {
-  display: flex; white-space: nowrap;
-  animation: marquee 30s linear infinite;
-}
-.marquee-item {
-  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic;
-  color: var(--text-dim); padding: 0 3rem; flex-shrink: 0;
-}
-.marquee-dot { color: var(--champagne); margin: 0 0.5rem; }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-/* ── FEATURED ── */
-.featured {
-  padding: 8rem 4rem;
-  background: var(--obsidian);
-}
-.section-label {
-  display: flex; align-items: center; gap: 1.5rem;
-  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne);
-  margin-bottom: 1.5rem;
-}
-.section-label::before { content: ''; display: block; width: 50px; height: 1px; background: var(--champagne); }
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.2rem, 4.5vw, 4rem); font-weight: 300; color: var(--ivory);
-  line-height: 1.15; margin-bottom: 5rem;
-}
-.section-title em { font-style: italic; color: var(--champagne); }
-.section-title .pull { padding-left: 6rem; display: block; }
-
-/* Featured asymmetric grid */
-.featured-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 1.5rem;
-  max-width: 1200px; margin: 0 auto;
-}
-.feat-main { grid-row: 1 / 3; position: relative; overflow: hidden; cursor: none; border-radius: 2px; }
-.feat-side { position: relative; overflow: hidden; cursor: none; border-radius: 2px; }
-
-.feat-main, .feat-side { background: var(--obsidian3); }
-.feat-main img, .feat-side img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.9s var(--transition), filter 0.5s;
-  filter: brightness(0.85) saturate(0.95);
-}
-.feat-main:hover img, .feat-side:hover img { transform: scale(1.05); filter: brightness(0.7) saturate(1.1); }
-.feat-main { aspect-ratio: 4/5; }
-.feat-side { aspect-ratio: 4/3; }
-.feat-label {
-  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
-  background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 100%);
-  padding: 3rem 2rem 2rem;
-  opacity: 0; transition: opacity 0.4s;
-}
-.feat-main:hover .feat-label, .feat-side:hover .feat-label { opacity: 1; }
-.feat-cat { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.5rem; }
-.feat-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 300; color: var(--ivory); }
-
-/* ── SERVICES ── */
-.services { padding: 8rem 4rem; background: var(--obsidian2); }
-.services-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; max-width: 1200px; margin: 0 auto; align-items: start; }
-.services-intro { position: sticky; top: 8rem; }
-.services-desc { font-size: 1rem; font-weight: 300; line-height: 1.9; color: var(--text-dim); margin-top: 1.5rem; max-width: 400px; }
-.services-cta { margin-top: 2.5rem; }
-
-.service-list { display: flex; flex-direction: column; gap: 0; }
-.service-item {
-  padding: 2.5rem 0;
-  border-bottom: 1px solid rgba(212,175,110,0.1);
-  display: grid; grid-template-columns: auto 1fr auto;
-  align-items: start; gap: 2rem;
-  cursor: none; transition: background 0.3s;
-  position: relative;
-}
-.service-item::before {
-  content: ''; position: absolute; left: -4rem; top: 0; bottom: 0;
-  width: 0; background: rgba(212,175,110,0.04); transition: width 0.4s;
-}
-.service-item:hover::before { width: calc(100% + 8rem); }
-.service-num {
-  font-family: 'Playfair Display', serif; font-size: 0.8rem; color: var(--champagne);
-  font-style: italic; padding-top: 0.3rem;
-}
-.service-info h3 {
-  font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 300;
-  color: var(--ivory); margin-bottom: 0.6rem; transition: color 0.3s;
-}
-.service-item:hover .service-info h3 { color: var(--champagne); }
-.service-info p { font-size: 0.85rem; line-height: 1.7; color: var(--text-dim); }
-.service-price { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--champagne); white-space: nowrap; padding-top: 0.4rem; }
-
-/* ── GALLERY ── */
-#gallery { display: none; padding: 6rem 3rem 4rem; }
-#gallery.active { display: block; }
-.gallery-header { text-align: center; margin-bottom: 4rem; }
-.gallery-filters {
-  display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 2rem;
-}
-.filter-btn {
-  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
-  padding: 0.55rem 1.6rem; border: 1px solid rgba(212,175,110,0.2);
-  background: transparent; color: var(--text-dim); border-radius: 1px;
-  cursor: none; transition: all 0.3s;
-}
-.filter-btn.active, .filter-btn:hover { border-color: var(--champagne); color: var(--champagne); background: rgba(212,175,110,0.06); }
-
-.masonry { columns: 4; column-gap: 14px; max-width: 1600px; margin: 0 auto; }
-@media (max-width: 1200px) { .masonry { columns: 3; } }
-@media (max-width: 900px) { .masonry { columns: 2; } }
-@media (max-width: 540px) { .masonry { columns: 1; } }
-
-.photo-card {
-  break-inside: avoid; margin-bottom: 14px; position: relative;
-  overflow: hidden; border-radius: 2px; cursor: none;
-}
-.photo-card img {
-  width: 100%; display: block;
-  transition: transform 0.8s var(--transition), filter 0.5s;
-  filter: brightness(0.9);
-}
-.photo-card:hover img { transform: scale(1.06); filter: brightness(0.65); }
-.photo-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 60%);
-  opacity: 0; transition: opacity 0.4s;
-  display: flex; align-items: flex-end; padding: 1.5rem;
-}
-.photo-card:hover .photo-overlay { opacity: 1; }
-.photo-caption { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: var(--ivory); }
-
-/* ── ABOUT ── */
-#about { display: none; padding: 6rem 4rem 4rem; }
-#about.active { display: block; }
-.about-wrap { max-width: 1200px; margin: 0 auto; }
-.about-hero-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 6rem; align-items: center; margin-bottom: 8rem;
-}
-.about-img-wrap { position: relative; }
-.about-img-main {
-  width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;
-  border-radius: 2px; filter: brightness(0.9) saturate(0.95);
-}
-.about-img-accent {
-  position: absolute; bottom: -3rem; right: -3rem;
-  width: 55%; aspect-ratio: 1; object-fit: cover;
-  border-radius: 2px; border: 6px solid var(--obsidian);
-  filter: brightness(0.9);
-}
-.about-badge {
-  position: absolute; top: 2rem; left: -2rem;
-  background: var(--champagne); color: var(--obsidian);
-  padding: 1.2rem; text-align: center; border-radius: 50%;
-  width: 90px; height: 90px; display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-}
-.about-badge-num { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; line-height: 1; }
-.about-badge-txt { font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
-
-.about-text {}
-.about-text .section-label { margin-bottom: 1.2rem; }
-.about-headline {
-  font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem);
-  font-weight: 300; color: var(--ivory); line-height: 1.2; margin-bottom: 2rem;
-}
-.about-headline em { font-style: italic; color: var(--champagne); }
-.about-body { font-size: 0.92rem; line-height: 1.95; color: var(--text-dim); margin-bottom: 1.5rem; }
-
-.signature {
-  font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem;
-  color: var(--champagne); margin: 2.5rem 0 2rem; letter-spacing: 0.02em;
-}
-
-.awards-row { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
-.award-item { text-align: center; }
-.award-icon { font-size: 1.8rem; margin-bottom: 0.4rem; display: block; }
-.award-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); }
-
-/* ── TESTIMONIALS ── */
-.testimonials-section {
-  padding: 7rem 4rem;
-  background: var(--obsidian2);
-  border-top: 1px solid rgba(212,175,110,0.08);
-}
-.testimonials-wrap { max-width: 1100px; margin: 0 auto; }
-.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
-@media (max-width: 800px) { .testimonials-grid { grid-template-columns: 1fr; } }
-
-.testi-card {
-  background: var(--obsidian3); border: 1px solid rgba(212,175,110,0.1);
-  padding: 2.5rem; border-radius: 2px; position: relative;
-  transition: border-color 0.3s, transform 0.3s;
-}
-.testi-card:hover { border-color: rgba(212,175,110,0.3); transform: translateY(-5px); }
-.testi-quote-mark {
-  font-family: 'Playfair Display', serif; font-size: 5rem; font-style: italic;
-  color: rgba(212,175,110,0.15); line-height: 0.7; margin-bottom: 1.5rem; display: block;
-}
-.testi-text { font-size: 0.9rem; line-height: 1.8; color: var(--text-dim); font-style: italic; margin-bottom: 2rem; }
-.testi-author { display: flex; align-items: center; gap: 1rem; }
-.testi-avatar {
-  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
-  border: 2px solid rgba(212,175,110,0.2);
-}
-.testi-name { font-size: 0.85rem; color: var(--ivory); font-weight: 400; }
-.testi-role { font-size: 0.65rem; letter-spacing: 0.12em; color: var(--champagne); text-transform: uppercase; }
-.testi-stars { color: var(--champagne); font-size: 0.7rem; margin-bottom: 0.3rem; }
-
-/* ── COLLECTIONS (GALLERY PAGE VARIANT) ── */
-.collections-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
-  max-width: 1300px; margin: 4rem auto 0;
-}
-@media (max-width: 900px) { .collections-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 540px) { .collections-grid { grid-template-columns: 1fr; } }
-
-.collection-card {
-  position: relative; overflow: hidden; border-radius: 2px;
-  aspect-ratio: 3/4; cursor: none;
-}
-.collection-card img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.9s var(--transition), filter 0.5s;
-  filter: brightness(0.7) saturate(0.9);
-}
-.collection-card:hover img { transform: scale(1.07); filter: brightness(0.5) saturate(1.1); }
-.collection-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.1) 60%);
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  padding: 2.5rem; text-align: center;
-}
-.collection-num {
-  position: absolute; top: 1.5rem; right: 1.5rem;
-  font-family: 'Playfair Display', serif; font-size: 0.8rem; font-style: italic;
-  color: rgba(212,175,110,0.5);
-}
-.collection-cat { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.7rem; }
-.collection-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 300; color: var(--ivory); margin-bottom: 1rem; }
-.collection-link {
-  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne);
-  display: flex; align-items: center; gap: 0.7rem; text-decoration: none;
-  opacity: 0; transform: translateY(10px); transition: opacity 0.4s, transform 0.4s;
-}
-.collection-card:hover .collection-link { opacity: 1; transform: translateY(0); }
-.collection-link::after { content: '→'; }
-
-/* ── PRICING ── */
-#pricing { display: none; padding: 6rem 4rem 4rem; }
-#pricing.active { display: block; }
-.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 4rem auto 0; }
-@media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
-
-.pricing-card {
-  background: var(--obsidian2); border: 1px solid rgba(212,175,110,0.1);
-  border-radius: 2px; padding: 3rem 2.5rem; position: relative;
-  transition: all 0.4s var(--transition);
-}
-.pricing-card.featured-plan {
-  border-color: var(--champagne);
-  background: linear-gradient(135deg, rgba(212,175,110,0.08) 0%, var(--obsidian2) 100%);
-}
-.pricing-card:hover { transform: translateY(-8px); border-color: rgba(212,175,110,0.4); }
-.plan-badge {
-  position: absolute; top: -1px; right: 2rem;
-  background: var(--champagne); color: var(--obsidian);
-  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
-  padding: 0.35rem 1rem; border-radius: 0 0 3px 3px; font-weight: 500;
-}
-.plan-icon { font-size: 2.2rem; margin-bottom: 1.5rem; display: block; }
-.plan-name {
-  font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 300;
-  color: var(--ivory); margin-bottom: 0.5rem;
-}
-.plan-tagline { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 2rem; }
-.plan-price {
-  display: flex; align-items: flex-start; gap: 0.4rem; margin-bottom: 2rem;
-}
-.plan-currency { font-size: 1.2rem; color: var(--champagne); padding-top: 0.5rem; }
-.plan-amount { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 300; color: var(--ivory); line-height: 1; }
-.plan-unit { font-size: 0.75rem; color: var(--text-dim); align-self: flex-end; padding-bottom: 0.5rem; }
-.plan-divider { height: 1px; background: rgba(212,175,110,0.12); margin-bottom: 2rem; }
-.plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2.5rem; }
-.plan-feature { display: flex; align-items: center; gap: 0.9rem; font-size: 0.85rem; color: var(--text-dim); }
-.plan-feature .check { color: var(--champagne); font-size: 0.7rem; }
-.plan-feature .cross { color: var(--text-dim); opacity: 0.4; font-size: 0.7rem; }
-
-/* ── BOOK ── */
-#book { display: none; padding: 6rem 4rem 4rem; }
-#book.active { display: block; }
-.book-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; max-width: 1100px; margin: 4rem auto 0; align-items: start; }
-@media (max-width: 800px) { .book-layout { grid-template-columns: 1fr; } }
-
-.book-sidebar {}
-.book-visual {
-  width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px;
-  filter: brightness(0.8); margin-bottom: 2rem;
-}
-.book-tagline { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; font-weight: 300; color: var(--ivory); line-height: 1.4; margin-bottom: 2rem; }
-.book-meta { display: flex; flex-direction: column; gap: 1.2rem; }
-.book-meta-item { display: flex; align-items: center; gap: 1rem; }
-.book-meta-icon { font-size: 1.1rem; }
-.book-meta-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--champagne); display: block; margin-bottom: 0.2rem; }
-.book-meta-val { font-size: 0.85rem; color: var(--text-dim); }
-
-.booking-form { background: var(--obsidian2); border: 1px solid rgba(212,175,110,0.12); border-radius: 2px; padding: 3rem; }
-.form-group { margin-bottom: 1.4rem; }
-.form-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--champagne); display: block; margin-bottom: 0.5rem; }
-.form-input {
-  width: 100%; padding: 0.9rem 1rem;
-  background: var(--obsidian3); border: 1px solid rgba(212,175,110,0.12);
-  border-radius: 1px; color: var(--text); font-size: 0.88rem; font-family: 'Jost', sans-serif;
-  transition: border-color 0.3s, box-shadow 0.3s; outline: none;
-}
-.form-input:focus { border-color: var(--champagne); box-shadow: 0 0 0 3px rgba(212,175,110,0.08); }
-.form-input::placeholder { color: rgba(106,98,88,0.5); }
-select.form-input { cursor: none; }
-textarea.form-input { resize: vertical; min-height: 110px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
-
-.whatsapp-btn {
-  width: 100%; padding: 1.1rem;
-  background: #25D366; color: var(--white);
-  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
-  border: none; border-radius: 1px; cursor: none;
-  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
-  transition: all 0.3s; margin-top: 0.5rem; text-decoration: none; font-family: 'Jost', sans-serif;
-}
-.whatsapp-btn:hover { background: #1db954; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,0.25); }
-
-/* ── CONTACT ── */
-#contact { display: none; padding: 6rem 4rem 4rem; }
-#contact.active { display: block; }
-.contact-wrap { max-width: 1100px; margin: 4rem auto 0; }
-.contact-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; }
-@media (max-width: 800px) { .contact-layout { grid-template-columns: 1fr; } }
-.contact-info { display: flex; flex-direction: column; gap: 2.5rem; }
-.contact-block {}
-.contact-block-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.6rem; display: block; }
-.contact-block-val { font-size: 0.92rem; color: var(--text-dim); line-height: 1.7; }
-.contact-block-val a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
-.contact-block-val a:hover { color: var(--champagne); }
-.social-row { display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
-.social-pill {
-  display: flex; align-items: center; gap: 0.6rem;
-  border: 1px solid rgba(212,175,110,0.2); padding: 0.5rem 1rem;
-  border-radius: 50px; color: var(--text-dim); text-decoration: none;
-  font-size: 0.75rem; transition: all 0.3s;
-}
-.social-pill:hover { border-color: var(--champagne); color: var(--champagne); background: rgba(212,175,110,0.06); transform: translateY(-2px); }
-.contact-map-placeholder {
-  width: 100%; aspect-ratio: 16/9; background: var(--obsidian3);
-  border-radius: 2px; display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(212,175,110,0.1); margin-top: 2rem;
-  font-size: 0.8rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase;
-}
-
-/* ── LIGHTBOX ── */
-.lightbox {
-  position: fixed; inset: 0; background: rgba(8,8,8,0.97); z-index: 800;
-  display: none; align-items: center; justify-content: center;
-}
-.lightbox.open { display: flex; }
-.lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 2px; }
-.lightbox-close {
-  position: absolute; top: 2rem; right: 2rem;
-  background: transparent; border: 1px solid rgba(212,175,110,0.3);
-  color: var(--champagne); width: 48px; height: 48px; border-radius: 50%;
-  font-size: 1.2rem; cursor: none; transition: all 0.3s; display: flex; align-items: center; justify-content: center;
-}
-.lightbox-close:hover { background: var(--champagne); color: var(--obsidian); }
-.lightbox-prev, .lightbox-next {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  background: transparent; border: 1px solid rgba(212,175,110,0.2);
-  color: var(--champagne); width: 56px; height: 56px; border-radius: 50%;
-  font-size: 1.3rem; cursor: none; transition: all 0.3s; display: flex; align-items: center; justify-content: center;
-}
-.lightbox-prev { left: 2rem; }
-.lightbox-next { right: 2rem; }
-.lightbox-prev:hover, .lightbox-next:hover { background: rgba(212,175,110,0.15); border-color: var(--champagne); }
-
-/* ── FOOTER ── */
-footer {
-  background: var(--obsidian2); border-top: 1px solid rgba(212,175,110,0.08);
-  padding: 5rem 4rem 2.5rem;
-}
-.footer-inner { max-width: 1200px; margin: 0 auto; }
-.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
-@media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; } }
-@media (max-width: 600px) { .footer-top { grid-template-columns: 1fr; } }
-
-.footer-brand .nav-logo { display: inline-flex; margin-bottom: 1.5rem; }
-.footer-tagline { font-size: 0.88rem; line-height: 1.8; color: var(--text-dim); max-width: 280px; margin-bottom: 2rem; }
-.footer-heading { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--champagne); margin-bottom: 1.5rem; }
-.footer-nav { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
-.footer-nav a { font-size: 0.85rem; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
-.footer-nav a:hover { color: var(--champagne); }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.04); padding-top: 2rem;
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-}
-.footer-copy { font-size: 0.75rem; color: var(--text-dim); }
-.footer-bottom-links { display: flex; gap: 2rem; }
-.footer-bottom-links a { font-size: 0.75rem; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
-.footer-bottom-links a:hover { color: var(--champagne); }
-
-/* ── SCROLL REVEAL ── */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s var(--transition), transform 0.9s var(--transition); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.35s; }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 1000px) {
-  .about-hero-grid { grid-template-columns: 1fr; gap: 4rem; }
-  .services-layout { grid-template-columns: 1fr; gap: 3rem; }
-  .services-intro { position: static; }
-  nav { padding: 1.2rem 2rem; }
-  .nav-center, .nav-right { display: none; }
-  .hamburger { display: flex; }
-  .hero-content { padding: 0 2rem 5rem; }
-  .hero-counter { right: 1.5rem; bottom: 4rem; }
-  .stat-item { padding: 2rem 2.5rem; }
-  .featured-grid { grid-template-columns: 1fr; }
-  .feat-main { grid-row: auto; }
-  footer { padding: 4rem 2rem 2rem; }
-  #about, #gallery, #pricing, #book, #contact { padding-left: 2rem; padding-right: 2rem; }
-  .featured, .services { padding-left: 2rem; padding-right: 2rem; }
-  .book-layout { gap: 3rem; }
-  .pricing-grid { grid-template-columns: 1fr; }
-  .contact-layout { grid-template-columns: 1fr; }
-}
-@media (max-width: 600px) {
-  .hero-title { font-size: 3rem; }
-  .hero-title .line2 { padding-left: 1.5rem; }
-  .section-title .pull { padding-left: 2rem; }
-}
+:root{color-scheme:dark;--bg:#0a1114;--alt:#10242a;--ink:#ffffff;--mute:#b9c6c6;--accent:#b51d23;--gold:#e5a92b;--line:#24444c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.65 Outfit,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,90%);margin:auto}
+nav{position:absolute;top:0;left:0;right:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:18px 6%}
+.links{display:flex;gap:30px}
+.links a,.cta{font-size:.85rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.cta{justify-self:end;background:var(--accent);color:#fff;padding:15px 26px;border-radius:2px}
+@media (max-width:900px){nav{grid-template-columns:1fr auto}.logo{grid-row:1}.cta{grid-row:1;padding:10px 14px}.links{grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:18px}.hero{padding-top:150px}}
+.logo{font-size:1.7rem}
+.hero{position:relative;min-height:92vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:120px 5% 60px;background:linear-gradient(rgba(10,17,20,.55),var(--bg)),var(--hero,radial-gradient(circle at 50% 20%,#7d1519,#0a1114 70%)) center/cover}
+h1{font-size:clamp(3rem,9vw,6.5rem)}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:28px}
+h3{font-size:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:4px;padding:12px 26px;font:500 1rem Outfit,sans-serif;cursor:pointer;margin:20px 6px 0}
+.ghost{background:none;color:var(--ink);border-color:var(--ink)}
+section{padding:80px 0;text-align:center}
+.alt{background:var(--alt)}
+.ph{background:linear-gradient(160deg,#1f5661,#0c1a1f 75%) center/cover;display:flex;align-items:flex-end;justify-content:center;padding:14px;aspect-ratio:3/4;width:100%}
+.tiles,.strip,.cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.tiles button{width:calc(25% - 11px);min-width:150px;background:none;border:0;color:inherit;font:600 1.15rem "Playfair Display",serif;cursor:pointer;display:grid;gap:10px}
+.service{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;text-align:left}
+.service .ph{max-width:420px;justify-self:center}
+.flip .ph{order:-1}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500}
+details p,.cards p,.mute{color:var(--mute)}
+.strip .ph{width:calc(25% - 11px);min-width:150px}
+.strip .ph:nth-child(even){margin-top:28px}
+.cards>div{flex:1 1 260px;text-align:left}
+.cards .ph{aspect-ratio:4/5;margin-bottom:16px}
+form{display:grid;gap:12px;max-width:520px;margin:28px auto 0;text-align:left}
+input,select,textarea{width:100%;padding:13px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px}
+footer{padding:56px 0;border-top:1px solid var(--line);color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer a,footer b{display:block}
+footer b{color:var(--ink)}
+@media (max-width:760px){.service,footer .wrap{grid-template-columns:1fr}.flip .ph{order:0}.tiles button,.strip .ph{width:calc(50% - 7px);min-width:0}section{padding:56px 0}}
+.banner{min-height:65vh}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;margin-bottom:36px}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);font:500 .85rem Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 4px;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gallery button{border:0;color:var(--ink);font:inherit;cursor:pointer}
+dialog{margin:auto;border:0;background:none;color:#fff;text-align:center;max-width:94vw}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog img{max-width:90vw;max-height:68vh;touch-action:pan-y pinch-zoom;user-select:none}
+.vnav{display:flex;justify-content:center;align-items:center;gap:14px}
+.vnav .btn{margin:14px 0 0;padding:12px 18px}
+.vnav span{margin-top:14px;min-width:4.5em}
+.vnav[hidden]{display:none}
+#viewer form .btn{margin-top:10px}
+.float{position:fixed;right:20px;bottom:20px;z-index:3;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;border:1px solid var(--gold);font-size:1.8rem;box-shadow:0 6px 22px rgba(0,0,0,.5);transition:transform .25s,background .25s,color .25s}
+.float:hover,.float:focus-visible{transform:scale(1.1);background:var(--gold);color:#0a1114}
+.service.top{align-items:start}
+.top h3{margin-top:26px;color:var(--mute);font-size:1rem}
+summary span{float:right;color:var(--mute);font-weight:300;font-size:.9rem}
+.cards.steps>div{flex:1 1 200px;text-align:center}
+.steps b{font:400 2.6rem "Playfair Display",serif}
+.others{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 16px}
+.others>div{width:calc(25% - 12px);min-width:150px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.others h3{min-height:2.3em;margin-top:6px;text-transform:uppercase;font-weight:400}
+.others .btn{margin:0;padding:8px 18px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){.others>div{width:calc(50% - 8px);min-width:0}}
+.contact{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start;text-align:left}
+#cform{grid-template-columns:1fr 1fr;max-width:none;margin:0}
+.wide{grid-column:1/-1}
+aside{background:var(--alt);border:1px solid var(--line);padding:28px;overflow-wrap:anywhere}
+aside b{display:block;margin-top:18px;color:var(--mute);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){.contact,#cform{grid-template-columns:1fr}}
+.social{display:flex;gap:12px;margin-top:18px}
+footer .social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink);font-size:1.15rem;transition:background .25s,transform .25s}
+footer .social a:hover,footer .social a:focus-visible{background:var(--accent);border-color:var(--accent);transform:translateY(-4px)}
+.hero>p:first-child,.banner>p:first-child,section>.wrap>p:first-child:not(.mute){color:var(--gold);letter-spacing:.3em}
+.links a:hover,.cta:hover{color:var(--gold)}
+.cta:hover{color:#fff;background:#d22a2f}
+.tabs button[aria-pressed=true],.filters button[aria-pressed=true]{border-color:var(--gold)}
+.steps b,summary span,details[open] summary{color:var(--gold)}
+.btn:hover{background:#d22a2f;border-color:#d22a2f}
+.ghost{border-color:var(--gold);color:var(--ink)}
+.ghost:hover{background:var(--gold);color:#0a1114;border-color:var(--gold)}
+h3{color:#fff}
+footer .social a{color:var(--gold)}
+footer .social a:hover,footer .social a:focus-visible{background:var(--gold);border-color:var(--gold);color:#0a1114}
+.btn,input,select,textarea{transition:background .25s,border-color .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle at 50% 38%,#4a0d10,#0a1114 72%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#splash.out{transform:translateY(-100%)}
+#splash img{display:block}
+.sm{width:min(30vw,130px);clip-path:inset(0 100% 0 0);animation:wipe 1.1s .3s cubic-bezier(.7,0,.2,1) forwards}
+.sw{width:min(30vw,130px);opacity:0;transform:translateY(14px);animation:rise .8s 1.2s ease forwards}
+.sl{width:min(40vw,170px);height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:line 1.4s .9s ease forwards}
+@keyframes wipe{to{clip-path:inset(0)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes line{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.sm,.sw,.sl{animation-duration:.01s;animation-delay:0s}#splash{transition:opacity .3s}#splash.out{transform:none;opacity:0}}
+.who{display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start;text-align:left}
+#owner{aspect-ratio:1;border-radius:50%;max-width:260px;align-items:center;justify-self:center}
+.who p{margin-bottom:18px;color:var(--mute)}
+.who>:last-child h2{margin-bottom:22px}
+.sign{margin-top:26px;font-size:1.8rem}
+.who small{color:var(--gold);letter-spacing:.2em}
+.expect{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:8px}
+.expect>div{padding:34px 26px;border-right:1px solid var(--line)}
+.expect>div:last-child{border:0}
+.expect p{color:var(--mute);margin-top:8px}
+@media (max-width:760px){.who,.expect{grid-template-columns:1fr}.expect>div{border:0;border-bottom:1px solid var(--line)}}
+[hidden]{display:none!important}
+@media (max-width:760px){
+.gallery{display:block;columns:2;column-gap:10px}
+.gallery button{display:block;width:100%;margin:0 0 10px;break-inside:avoid;padding:10px;font-size:.8rem;text-align:left;align-items:flex-end}
+.gallery button:nth-child(6n+1){aspect-ratio:3/4}
+.gallery button:nth-child(6n+2){aspect-ratio:4/5}
+.gallery button:nth-child(6n+3){aspect-ratio:2/3}
+.gallery button:nth-child(6n+4){aspect-ratio:1/1}
+.gallery button:nth-child(6n+5){aspect-ratio:3/4}
+.gallery button:nth-child(6n){aspect-ratio:4/5}
+.tabs{gap:4px 16px}
+}
+/* Background photos: focus pull on open, then depth on scroll and mouse */
+.hero{background:none;isolation:isolate;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;pointer-events:none}
+.hero::before{z-index:-2;background:var(--hero,radial-gradient(circle at 50% 20%,#7d1519,#0a1114 70%)) center/cover no-repeat;scale:1.06;translate:var(--mx,0px) calc(var(--my,0px) + var(--sy,0px));transition:translate .5s ease-out;animation:focus 2.6s cubic-bezier(.2,.7,.2,1) var(--wait,0s) backwards}
+.hero::after{z-index:-1;background:linear-gradient(rgba(10,17,20,.55),var(--bg))}
+@keyframes focus{from{scale:1.25;filter:blur(14px) brightness(.5)}to{scale:1.06;filter:blur(0) brightness(1)}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none;translate:none;transition:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img class="sm" src="data:image/png;base64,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" alt=""><img class="sw" src="data:image/png;base64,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" alt=""><span class="sl"></span></div>
+<nav><div class="links"><a href="#portfolio">Work</a><a href="#packages">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="logo" href="#top">K2PIXELS</a><a class="cta" href="#book">Book a session</a></nav>
 
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<main id="home">
+<header class="hero" id="top">
+<p>K2PIXELS · GHANA</p>
+<h1>Made to be remembered</h1>
+<p>Weddings, portraits and events, photographed with care.</p>
+<div><a class="btn" href="#book">Book a session</a><a class="btn ghost" href="#portfolio">See the work</a></div>
+</header>
 
-<!-- NAV -->
-<nav id="mainNav">
-  <a class="nav-logo" href="#" onclick="showPage('home')"><span class="logo-main">K2PIXELS</span><span class="logo-sub">Fine Art Photography</span></a>
-  <ul class="nav-center">
-    <li><a href="#" onclick="showPage('home')" data-page="home" class="active">Home</a></li>
-    <li><a href="#" onclick="showPage('gallery')" data-page="gallery">Gallery</a></li>
-    <li><a href="#" onclick="showPage('about')" data-page="about">About</a></li>
-    <li><a href="#" onclick="showPage('pricing')" data-page="pricing">Pricing</a></li>
-    <li><a href="#" onclick="showPage('contact')" data-page="contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <a class="nav-btn" href="#" onclick="showPage('book')">Book a Session</a>
-  </div>
-  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
+<section id="work"><div class="wrap"><h2>Portfolio</h2><div class="tiles" id="tiles"></div></div></section>
 
-<!-- MOBILE NAV -->
-<div class="mobile-nav" id="mobileNav">
-  <a href="#" onclick="showPage('home');toggleMobile()">Home</a>
-  <a href="#" onclick="showPage('gallery');toggleMobile()">Gallery</a>
-  <a href="#" onclick="showPage('about');toggleMobile()">About</a>
-  <a href="#" onclick="showPage('pricing');toggleMobile()">Pricing</a>
-  <a href="#" onclick="showPage('book');toggleMobile()">Book a Session</a>
-  <a href="#" onclick="showPage('contact');toggleMobile()">Contact</a>
+<div id="services">
+<section class="alt"><div class="wrap service">
+<div class="ph" data-img="wedding">Wedding photo</div>
+<div><h2>Weddings</h2><p class="mute">White wedding, traditional marriage or both, from dressing up to the last dance.</p>
+<details><summary>Ceremony coverage</summary><p>Preparations, ceremony, family groups and couple portraits. Price on request.</p></details>
+<details><summary>Pre-wedding shoot</summary><p>In studio or at a location you love. Price on request.</p></details>
+<a class="btn" href="#book" data-pick="Wedding">Enquire</a></div>
+</div></section>
+<section><div class="wrap service flip">
+<div class="ph" data-img="portrait">Portrait photo</div>
+<div><h2>Portraits</h2><p class="mute">Graduation, birthday, family and personal sessions, with help posing.</p>
+<details><summary>Solo session</summary><p>For one person, with outfit changes agreed in advance. Price on request.</p></details>
+<details><summary>Family session</summary><p>Parents, children and grandparents together. Price on request.</p></details>
+<a class="btn" href="#book" data-pick="Portrait">Enquire</a></div>
+</div></section>
 </div>
 
-<!-- ══ HOME ══ -->
-<section id="home" class="active">
+<section class="alt"><div class="wrap"><h2>Recent sessions</h2><div class="strip" id="strip"></div></div></section>
 
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-slides" id="heroSlides">
-      <div class="hero-slide active"></div>
-      <div class="hero-slide"></div>
-      <div class="hero-slide"></div>
-      <div class="hero-slide"></div>
-    </div>
-    <div class="hero-vignette"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-noise"></div>
+<section id="tips"><div class="wrap"><h2>Before your shoot</h2><div class="cards">
+<div><div class="ph" data-img="tip1">Photo</div><h3>Choosing outfits</h3><p>Solid colours and a good fit photograph better than busy prints and logos.</p></div>
+<div><div class="ph" data-img="tip2">Photo</div><h3>Studio or outdoors</h3><p>Studio gives control. Outdoors gives space and natural light.</p></div>
+<div><div class="ph" data-img="tip3">Photo</div><h3>Your shot list</h3><p>Write down the people and moments you can’t miss and send it ahead.</p></div>
+</div></div></section>
 
-    <div class="hero-content">
-      <p class="hero-tag">Fine Art Photography &nbsp;·&nbsp; Accra, Ghana</p>
-      <h1 class="hero-title">
-        Where Light<br>
-        <em class="line2">Becomes Legacy</em>
-      </h1>
-      <p class="hero-sub">We translate fleeting instants into timeless works of art — portraits, fashion editorial, and wedding stories told with quiet elegance.</p>
-      <div class="hero-btns">
-        <a class="btn-primary" href="#" onclick="showPage('book')">Reserve Your Session</a>
-        <a class="btn-outline" href="#" onclick="showPage('gallery')">Explore Gallery</a>
-      </div>
-    </div>
+<section class="alt" id="book"><div class="wrap"><h2>Tell us your plans</h2><p class="mute">Your details open in WhatsApp, ready to send.</p>
+<form id="form">
+<input name="name" placeholder="Your name" aria-label="Your name" required>
+<select name="type" id="type" aria-label="Type of session"><option>Wedding</option><option>Portrait</option><option>Event</option></select>
+<input type="date" name="date" aria-label="Date" required>
+<textarea name="notes" rows="3" placeholder="Location and details" aria-label="Details"></textarea>
+<button class="btn">Send on WhatsApp</button>
+</form></div></section>
 
-    <div class="hero-counter">
-      <div class="hero-dots" id="heroDots">
-        <div class="hero-dot active" onclick="goSlide(0)"></div>
-        <div class="hero-dot" onclick="goSlide(1)"></div>
-        <div class="hero-dot" onclick="goSlide(2)"></div>
-        <div class="hero-dot" onclick="goSlide(3)"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- STATS STRIP -->
-  <div class="stats-strip">
-    <div class="stats-strip-inner">
-      <div class="stat-item"><span class="stat-num" data-count="850">0</span><span class="stat-label">Sessions Captured</span></div>
-      <div class="stat-item"><span class="stat-num" data-count="7">0</span><span class="stat-label">Years of Excellence</span></div>
-      <div class="stat-item"><span class="stat-num" data-count="12">0</span><span class="stat-label">Awards Won</span></div>
-      <div class="stat-item"><span class="stat-num" data-count="98">0</span><span class="stat-label">% Client Satisfaction</span></div>
-    </div>
-  </div>
-
-  <!-- MARQUEE -->
-  <div class="marquee-section">
-    <div class="marquee-track">
-      <span class="marquee-item">Portrait Sessions <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Bridal & Wedding <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Fashion Editorial <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Corporate Identity <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Fine Art Prints <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Family Stories <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Portrait Sessions <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Bridal & Wedding <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Fashion Editorial <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Corporate Identity <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Fine Art Prints <span class="marquee-dot">✦</span></span>
-      <span class="marquee-item">Family Stories <span class="marquee-dot">✦</span></span>
-    </div>
-  </div>
-
-  <!-- FEATURED WORK -->
-  <div class="featured">
-    <div class="section-label reveal">Selected Work</div>
-    <h2 class="section-title reveal reveal-delay-1">
-      Moments That
-      <em class="pull">Endure</em>
-    </h2>
-
-    <div class="featured-grid reveal reveal-delay-2">
-      <div class="feat-main">
-        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=900&q=85" alt="Bridal Portrait" loading="lazy"/>
-        <div class="feat-label">
-          <div class="feat-cat">Wedding</div>
-          <div class="feat-name">Eternal Vows, Kojo & Ama</div>
-        </div>
-      </div>
-      <div class="feat-side">
-        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&q=85" alt="Fashion" loading="lazy"/>
-        <div class="feat-label">
-          <div class="feat-cat">Fashion Editorial</div>
-          <div class="feat-name">Silk & Shadow Collection</div>
-        </div>
-      </div>
-      <div class="feat-side">
-        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700&q=85" alt="Portrait" loading="lazy"/>
-        <div class="feat-label">
-          <div class="feat-cat">Portrait</div>
-          <div class="feat-name">Strength & Grace Series</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <div class="services">
-    <div class="services-layout">
-      <div class="services-intro">
-        <div class="section-label reveal">What We Offer</div>
-        <h2 class="section-title reveal reveal-delay-1">
-          Every Frame,
-          <em>Intentional</em>
-        </h2>
-        <p class="services-desc reveal reveal-delay-2">Each session is a collaborative experience — we listen to your vision, curate the light, and craft images that carry emotion long after the moment has passed.</p>
-        <div class="services-cta reveal reveal-delay-3">
-          <a class="btn-primary" href="#" onclick="showPage('book')">Start a Conversation</a>
-        </div>
-      </div>
-
-      <div class="service-list">
-        <div class="service-item reveal">
-          <span class="service-num">01</span>
-          <div class="service-info">
-            <h3>Portrait Sessions</h3>
-            <p>Individuals, families, and professionals — captured in their most authentic form. Studio or location-based.</p>
-          </div>
-          <span class="service-price">From GH₵ 800</span>
-        </div>
-        <div class="service-item reveal reveal-delay-1">
-          <span class="service-num">02</span>
-          <div class="service-info">
-            <h3>Wedding Coverage</h3>
-            <p>Full-day documentation of your ceremony, reception, and the quiet moments in between. Delivered as a curated album.</p>
-          </div>
-          <span class="service-price">From GH₵ 4,500</span>
-        </div>
-        <div class="service-item reveal reveal-delay-2">
-          <span class="service-num">03</span>
-          <div class="service-info">
-            <h3>Fashion Editorial</h3>
-            <p>Conceptual shoots for designers, brands, and models. We bring the vision from mood board to final frame.</p>
-          </div>
-          <span class="service-price">From GH₵ 2,200</span>
-        </div>
-        <div class="service-item reveal reveal-delay-3">
-          <span class="service-num">04</span>
-          <div class="service-info">
-            <h3>Corporate & Brand</h3>
-            <p>Executive headshots, event photography, and brand storytelling that elevates your professional presence.</p>
-          </div>
-          <span class="service-price">From GH₵ 1,500</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TESTIMONIALS -->
-  <div class="testimonials-section">
-    <div class="testimonials-wrap">
-      <div class="section-label reveal">Kind Words</div>
-      <h2 class="section-title reveal reveal-delay-1">Our Clients <em>Trust Us</em></h2>
-
-      <div class="testimonials-grid">
-        <div class="testi-card reveal">
-          <span class="testi-quote-mark">"</span>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">Working with K2PIXELS was the most beautiful experience. They captured every tender moment of our wedding in a way we couldn't have imagined possible.</p>
-          <div class="testi-author">
-            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80&fit=crop&crop=face" class="testi-avatar" alt=""/>
-            <div>
-              <div class="testi-name">Abena & Kwame Asante</div>
-              <div class="testi-role">Wedding Clients</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card reveal reveal-delay-1">
-          <span class="testi-quote-mark">"</span>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">The portrait session exceeded every expectation. The images feel like fine art — my team and I use them everywhere. Worth every pesewa.</p>
-          <div class="testi-author">
-            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80&fit=crop&crop=face" class="testi-avatar" alt=""/>
-            <div>
-              <div class="testi-name">Kofi Mensah</div>
-              <div class="testi-role">CEO, Mensah Group</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card reveal reveal-delay-2">
-          <span class="testi-quote-mark">"</span>
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-text">Our fashion campaign images were stunning. The creative direction and lighting artistry placed our brand in a completely new league.</p>
-          <div class="testi-author">
-            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=100&q=80&fit=crop&crop=face" class="testi-avatar" alt=""/>
-            <div>
-              <div class="testi-name">Efua Darko</div>
-              <div class="testi-role">Creative Director, Kente Collective</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<!-- ══ GALLERY ══ -->
-<section id="gallery">
-  <div class="gallery-header reveal">
-    <div class="section-label" style="justify-content:center">Our Portfolio</div>
-    <h2 class="section-title" style="text-align:center; margin-bottom:0">The <em>Gallery</em></h2>
-    <div class="gallery-filters">
-      <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
-      <button class="filter-btn" onclick="filterGallery('portraits', this)">Portraits</button>
-      <button class="filter-btn" onclick="filterGallery('weddings', this)">Weddings</button>
-      <button class="filter-btn" onclick="filterGallery('fashion', this)">Fashion</button>
-      <button class="filter-btn" onclick="filterGallery('corporate', this)">Corporate</button>
-    </div>
-  </div>
-  <div class="masonry" id="galleryGrid"></div>
-</section>
-
-<!-- ══ ABOUT ══ -->
-<section id="about">
-  <div class="about-wrap">
-    <div class="about-hero-grid">
-      <div class="about-img-wrap reveal">
-        <img class="about-img-main" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800&q=85" alt="Photographer at work"/>
-        <img class="about-img-accent" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80" alt="Camera detail"/>
-        <div class="about-badge">
-          <div class="about-badge-num">7+</div>
-          <div class="about-badge-txt">Years</div>
-        </div>
-      </div>
-      <div class="about-text">
-        <div class="section-label reveal">Our Story</div>
-        <h2 class="about-headline reveal reveal-delay-1">Art lives in the<br><em>space between</em><br>breaths</h2>
-        <p class="about-body reveal reveal-delay-2">K2PIXELS was born from a belief that photography is not merely documentation — it is translation. We translate love, identity, power, and grace into visual language that outlives the moment.</p>
-        <p class="about-body reveal reveal-delay-2">Founded in Accra in 2018, our studio has grown into one of Ghana's most respected fine art photography studios, working with individuals, couples, and brands who demand excellence and authenticity in equal measure.</p>
-        <div class="signature reveal reveal-delay-3">— Nana Kofi Asante</div>
-        <p style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim)" class="reveal reveal-delay-3">Founder & Lead Photographer</p>
-        <div class="awards-row reveal reveal-delay-3">
-          <div class="award-item"><span class="award-icon">🏆</span><div class="award-label">African Photography Award 2023</div></div>
-          <div class="award-item"><span class="award-icon">✦</span><div class="award-label">WPJA Elite Member</div></div>
-          <div class="award-item"><span class="award-icon">🎖</span><div class="award-label">Top Studio — Ghana 2024</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ PRICING ══ -->
-<section id="pricing">
-  <div style="max-width:1100px; margin:0 auto;">
-    <div class="section-label reveal">Transparent Pricing</div>
-    <h2 class="section-title reveal reveal-delay-1">Choose Your <em>Experience</em></h2>
-    <div class="pricing-grid">
-      <div class="pricing-card reveal">
-        <span class="plan-icon">🌿</span>
-        <div class="plan-name">Essentials</div>
-        <div class="plan-tagline">Perfect for personal portraits & headshots</div>
-        <div class="plan-price">
-          <span class="plan-currency">GH₵</span>
-          <span class="plan-amount">800</span>
-          <span class="plan-unit">/ session</span>
-        </div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li class="plan-feature"><span class="check">✦</span> 2-hour studio session</li>
-          <li class="plan-feature"><span class="check">✦</span> 1 outfit / look</li>
-          <li class="plan-feature"><span class="check">✦</span> 20 edited digital images</li>
-          <li class="plan-feature"><span class="check">✦</span> Online gallery delivery</li>
-          <li class="plan-feature"><span class="cross">—</span> <span style="opacity:0.4">Location shoot</span></li>
-          <li class="plan-feature"><span class="cross">—</span> <span style="opacity:0.4">Print products</span></li>
-        </ul>
-        <a class="btn-outline" style="display:block; text-align:center; border-color:rgba(212,175,110,0.3); color:var(--champagne);" href="#" onclick="showPage('book')">Book Now</a>
-      </div>
-
-      <div class="pricing-card featured-plan reveal reveal-delay-1">
-        <div class="plan-badge">Most Popular</div>
-        <span class="plan-icon">✨</span>
-        <div class="plan-name">Signature</div>
-        <div class="plan-tagline">Our most sought-after experience</div>
-        <div class="plan-price">
-          <span class="plan-currency">GH₵</span>
-          <span class="plan-amount">2,200</span>
-          <span class="plan-unit">/ session</span>
-        </div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li class="plan-feature"><span class="check">✦</span> Full-day session (8 hours)</li>
-          <li class="plan-feature"><span class="check">✦</span> Multiple looks / locations</li>
-          <li class="plan-feature"><span class="check">✦</span> 60 fully edited images</li>
-          <li class="plan-feature"><span class="check">✦</span> Online gallery + USB</li>
-          <li class="plan-feature"><span class="check">✦</span> Styling consultation</li>
-          <li class="plan-feature"><span class="check">✦</span> 1 fine-art print included</li>
-        </ul>
-        <a class="btn-primary" style="display:block; text-align:center;" href="#" onclick="showPage('book')">Book Now</a>
-      </div>
-
-      <div class="pricing-card reveal reveal-delay-2">
-        <span class="plan-icon">👑</span>
-        <div class="plan-name">Bespoke</div>
-        <div class="plan-tagline">Entirely tailored to your vision</div>
-        <div class="plan-price">
-          <span class="plan-currency">GH₵</span>
-          <span class="plan-amount" style="font-size:2rem; padding-top:0.8rem">Custom</span>
-        </div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li class="plan-feature"><span class="check">✦</span> Unlimited session time</li>
-          <li class="plan-feature"><span class="check">✦</span> Full creative direction</li>
-          <li class="plan-feature"><span class="check">✦</span> Unlimited edited images</li>
-          <li class="plan-feature"><span class="check">✦</span> Luxury album + prints</li>
-          <li class="plan-feature"><span class="check">✦</span> Dedicated project manager</li>
-          <li class="plan-feature"><span class="check">✦</span> International travel available</li>
-        </ul>
-        <a class="btn-outline" style="display:block; text-align:center; border-color:rgba(212,175,110,0.3); color:var(--champagne);" href="#" onclick="showPage('contact')">Contact Us</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ BOOK ══ -->
-<section id="book">
-  <div style="max-width:1100px; margin: 0 auto;">
-    <div class="section-label reveal">Reserve Your Session</div>
-    <h2 class="section-title reveal reveal-delay-1">Let's Create <em>Something Beautiful</em></h2>
-    <div class="book-layout">
-      <div class="book-sidebar reveal">
-        <img class="book-visual" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=85" alt="Wedding"/>
-        <p class="book-tagline">"Every great photograph begins with a single, courageous conversation."</p>
-        <div class="book-meta">
-          <div class="book-meta-item">
-            <span class="book-meta-icon">📍</span>
-            <div>
-              <span class="book-meta-label">Studio Location</span>
-              <span class="book-meta-val">Cantonments, Accra, Ghana</span>
-            </div>
-          </div>
-          <div class="book-meta-item">
-            <span class="book-meta-icon">⏱</span>
-            <div>
-              <span class="book-meta-label">Response Time</span>
-              <span class="book-meta-val">Within 24 hours</span>
-            </div>
-          </div>
-          <div class="book-meta-item">
-            <span class="book-meta-icon">📅</span>
-            <div>
-              <span class="book-meta-label">Booking Lead Time</span>
-              <span class="book-meta-val">2–4 weeks recommended</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="booking-form reveal reveal-delay-1">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">First Name</label>
-            <input type="text" class="form-input" placeholder="Abena" id="bkFirstName"/>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Last Name</label>
-            <input type="text" class="form-input" placeholder="Mensah" id="bkLastName"/>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input type="email" class="form-input" placeholder="you@example.com" id="bkEmail"/>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone / WhatsApp</label>
-          <input type="tel" class="form-input" placeholder="+233 20 000 0000" id="bkPhone"/>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Session Type</label>
-            <select class="form-input" id="bkType">
-              <option value="">Select a service…</option>
-              <option>Portrait Session</option>
-              <option>Wedding Coverage</option>
-              <option>Fashion Editorial</option>
-              <option>Corporate / Brand</option>
-              <option>Bespoke / Custom</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Preferred Date</label>
-            <input type="date" class="form-input" id="bkDate"/>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Tell Us About Your Vision</label>
-          <textarea class="form-input" placeholder="Share your ideas, the story you want to tell, any special requests…" id="bkMessage"></textarea>
-        </div>
-        <a class="whatsapp-btn" id="whatsappLink" href="#" onclick="sendWhatsApp(event)">
-          <span>💬</span> Send via WhatsApp
-        </a>
-        <button class="btn-primary" style="width:100%; margin-top:1rem; font-family:'Jost',sans-serif; padding:1rem;" onclick="submitBooking()">Submit Enquiry</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ CONTACT ══ -->
-<section id="contact">
-  <div class="contact-wrap">
-    <div class="section-label reveal">Reach Out</div>
-    <h2 class="section-title reveal reveal-delay-1">We'd Love to <em>Hear From You</em></h2>
-    <div class="contact-layout">
-      <div class="contact-info">
-        <div class="contact-block reveal">
-          <span class="contact-block-label">📍 Studio Address</span>
-          <div class="contact-block-val">14 Aviation Road, Cantonments<br>Accra, Greater Accra Region<br>Ghana</div>
-        </div>
-        <div class="contact-block reveal reveal-delay-1">
-          <span class="contact-block-label">📞 Phone & WhatsApp</span>
-          <div class="contact-block-val"><a href="tel:+233201234567">+233 20 123 4567</a></div>
-        </div>
-        <div class="contact-block reveal reveal-delay-1">
-          <span class="contact-block-label">📧 Email</span>
-          <div class="contact-block-val"><a href="mailto:hello@k2pixels.com">hello@k2pixels.com</a></div>
-        </div>
-        <div class="contact-block reveal reveal-delay-2">
-          <span class="contact-block-label">🕐 Studio Hours</span>
-          <div class="contact-block-val">Monday – Friday: 9am – 6pm<br>Saturday: 9am – 4pm<br>Sunday: By appointment</div>
-        </div>
-        <div class="reveal reveal-delay-3">
-          <span class="contact-block-label">Follow Us</span>
-          <div class="social-row">
-            <a class="social-pill" href="#">📷 Instagram</a>
-            <a class="social-pill" href="#">👤 Facebook</a>
-            <a class="social-pill" href="#">▶ YouTube</a>
-            <a class="social-pill" href="#">♪ TikTok</a>
-          </div>
-        </div>
-        <div class="contact-map-placeholder reveal">
-          📍 Cantonments, Accra
-        </div>
-      </div>
-
-      <div class="booking-form reveal reveal-delay-1">
-        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:300; color:var(--ivory); margin-bottom:2rem;">Send a Message</h3>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Name</label><input type="text" class="form-input" placeholder="Your name"/></div>
-          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="your@email.com"/></div>
-        </div>
-        <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input" placeholder="How can we help?"/></div>
-        <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" style="min-height:140px;" placeholder="Tell us more…"></textarea></div>
-        <button class="btn-primary" style="width:100%; font-family:'Jost',sans-serif; padding:1rem; border:none; cursor:none;">Send Message</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="nav-logo" href="#" onclick="showPage('home')"><span class="logo-main">K2PIXELS</span><span class="logo-sub">Fine Art Photography</span></a>
-        <p class="footer-tagline">Fine art photography studio based in Accra, Ghana. We craft visual legacies for those who understand that great photographs are made, not taken.</p>
-        <div class="social-row">
-          <a class="social-pill" href="#">📷</a>
-          <a class="social-pill" href="#">👤</a>
-          <a class="social-pill" href="#">▶</a>
-          <a class="social-pill" href="#">♪</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-heading">Navigate</div>
-        <ul class="footer-nav">
-          <li><a href="#" onclick="showPage('home')">Home</a></li>
-          <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
-          <li><a href="#" onclick="showPage('about')">About</a></li>
-          <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
-          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-heading">Services</div>
-        <ul class="footer-nav">
-          <li><a href="#">Portrait Sessions</a></li>
-          <li><a href="#">Wedding Coverage</a></li>
-          <li><a href="#">Fashion Editorial</a></li>
-          <li><a href="#">Corporate & Brand</a></li>
-          <li><a href="#">Fine Art Prints</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-heading">Contact</div>
-        <div style="font-size:0.85rem; color:var(--text-dim); line-height:1.9;">
-          14 Aviation Road<br>Cantonments, Accra<br><br>
-          <a href="tel:+233201234567" style="color:var(--text-dim); text-decoration:none; transition:color 0.2s;">+233 20 123 4567</a><br>
-          <a href="mailto:hello@k2pixels.com" style="color:var(--text-dim); text-decoration:none; transition:color 0.2s;">hello@k2pixels.com</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2026 K2PIXELS. All rights reserved.</div>
-      <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-  <button class="lightbox-prev" onclick="lightboxNav(-1)">‹</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
-  <button class="lightbox-next" onclick="lightboxNav(1)">›</button>
-</div>
+</main>
+<main id="page" hidden>
+<header class="hero banner" id="banner"><p>EXPLORE THE</p><h1>Portfolio</h1><p>Pick a category, then tap any photo to view it full size.</p></header>
+<section><div class="wrap"><div class="tabs" id="tabs"></div><div class="gallery" id="gallery"></div></div></section>
+</main>
+<main id="packs" hidden>
+<header class="hero banner" id="banner2"><p>EXPLORE THE</p><h1>Packages</h1><p>Every shoot is planned around what you need.</p></header>
+<div class="tabs" id="ptabs" style="padding-top:36px"><button data-p="wed" aria-pressed="true">Weddings</button><button data-p="oth" aria-pressed="false">Others</button></div>
+<section class="alt" id="wed"><div class="wrap service top"><div class="ph" data-img="wedding">Photo</div><div><h2>Wedding packages</h2><p class="mute">Choose your coverage for the white wedding, the traditional marriage or both.</p><h3>Photography</h3><details><summary>Essential<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><details><summary>Classic<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><details><summary>Signature<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><details><summary>Pre-wedding shoot<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><details><summary>Extras<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><h3>Videography</h3><details><summary>Highlight film<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><details><summary>Full wedding film<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details><a class="btn" href="#book" data-pick="Wedding">Enquire</a></div></div></section>
+<section id="oth" hidden><div class="wrap"><div class="others" id="cats"></div><div id="detail" style="max-width:640px;margin:48px auto 0;text-align:left"></div></div></section>
+<section><div class="wrap"><p>HOW A BOOKING</p><h2>Comes together</h2><div class="cards steps"><div><b>01</b><h3>Pick a package</h3><p>Choose what you need and the date you have in mind.</p></div><div><b>02</b><h3>Confirm your date</h3><p>We reply on WhatsApp with your quote and payment terms.</p></div><div><b>03</b><h3>Shoot day</h3><p>We guide you through each pose, so you can relax.</p></div><div><b>04</b><h3>Get your photos</h3><p>Your edited pictures arrive in an online gallery.</p></div></div></div></section>
+</main>
+<main id="contact" hidden>
+<header class="hero banner" id="banner3"><p>LET’S</p><h1>Talk</h1><p>Ask about a shoot or a project. To book a date, use the <a href="#book" style="text-decoration:underline">booking form</a>.</p></header>
+<section><div class="wrap contact">
+<form id="cform"><label class="">Name *<input name="name" required></label><label class="">Phone or WhatsApp *<input type="tel" name="phone" required></label><label class="">What is it about? *<select name="package" required><option value="">Choose one</option><option>Wedding</option><option>Portrait</option><option>Event</option><option>Commercial</option><option>Something else</option></select></label><label class="">Date, if you have one<input type="date" name="date"></label><label class="wide">Location<input name="location"></label><label class="wide">Your message *<textarea name="message" rows="5" required></textarea></label><div class="wide" style="text-align:center"><button class="btn" value="email">Send by email</button><button class="btn ghost" value="wa">Send on WhatsApp</button></div></form>
+<aside><h3>Reach K2PIXELS</h3>
+<b>Phone</b><a id="cphone"></a><b>Email</b><a id="cemail"></a><b>Website</b><a id="cweb" target="_blank" rel="noopener"></a><b>Instagram</b><a id="cinsta" target="_blank" rel="noopener"></a><b>Location</b><span id="cplace"></span><br><a class="btn ghost" id="cmap" target="_blank" rel="noopener">Get directions</a></aside>
+</div></section>
+</main>
+<main id="about" hidden>
+<header class="hero banner" id="banner4"><p>ABOUT US</p><h1>Our Story</h1><p>The story behind the lens</p></header>
+<section><div class="wrap who"><div class="ph" id="owner" data-img="about">Photo</div><div><h2>The Story Behind the Lens</h2><p>K2pixels is a Ghanaian photography and visual storytelling brand founded in 2017 by Ferguson Yayra Dey, a photographer and creative professional with a passion for capturing people, culture and meaningful experiences.</p><p>What began as a personal pursuit of photography has grown into an established creative brand with experience across weddings, lifestyle, corporate events, commercial photography, videography and brand productions. Built on the belief that every moment holds a story worth preserving, K2pixels combines artistic expression, technical expertise and authentic storytelling to create visual experiences that connect with people.</p><p>Over the years, Ferguson has documented some of Ghana’s notable cultural events, personalities, institutions and corporate experiences. His work has included collaborations with organisations such as Baker Hughes Energy Tech Ghana, GIZ, Bridgeview Resort, Royal Senchi and Lake Club Resort, alongside notable personalities and public figures.</p><p>Beyond K2pixels, Ferguson serves as Creative and Content Lead at Caveman Watches, one of Ghana’s leading luxury watch brands. Since joining the brand in 2024, he has played an instrumental role in developing its visual identity through product photography, campaign production, videography, creative direction and content development. His work has contributed to campaigns and collaborations featuring notable personalities, as well as the visual presentation of several signature collections.</p><p>This experience has further strengthened his understanding of creative direction, brand communication and the power of visual storytelling in shaping how brands are perceived.</p><p>At the heart of everything Ferguson does is a simple philosophy: creativity should do more than capture attention; it should communicate something meaningful. Whether behind the camera documenting a personal milestone, directing a commercial production or developing visuals for a brand, his approach remains rooted in authenticity, detail and purpose.</p><p>At K2pixels, we believe photography is more than the preservation of images. It is the preservation of people, experiences, emotions and legacies.</p><h3 class="sign">Ferguson Yayra Dey</h3><small>FOUNDER, K2PIXELS</small></div></div></section>
+<section class="alt"><div class="wrap"><p>RECOGNITION</p><h2>Milestones</h2><div class="expect"><div><h3>Since 2017</h3><p>A Ghanaian photography and visual storytelling brand, built one story at a time.</p></div><div><h3>Media House of the Year</h3><p>Volta Music Awards, 2020.</p></div><div><h3>Photographer of the Year</h3><p>Volta Youth Awards, 2021.</p></div></div><h3 style="margin-top:56px;font-style:italic">Life is a journey, keep your memories with us.</h3><a class="btn" href="#book">Book a session</a></div></section>
+</main>
+<dialog id="viewer"><img id="big" alt="" draggable="false"><div class="vnav"><button type="button" class="btn" id="prev" aria-label="Previous photo">‹ Previous</button><span id="count" aria-live="polite"></span><button type="button" class="btn" id="next" aria-label="Next photo">Next ›</button></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<a class="float" id="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<footer><div class="wrap">
+<div><span class="logo">K2PIXELS</span><p>Photography in Ghana.</p><div class="social"><a id="s-instagram" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a id="s-facebook-f" aria-label="Facebook" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a id="s-tiktok" aria-label="TikTok" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a id="s-whatsapp" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></div></div>
+<div><b>Explore</b><a href="#portfolio">Work</a><a href="#packages">Services</a><a href="#tips">Tips</a></div>
+<div><b>Contact</b><a href="#book">Book on WhatsApp</a><span>© 2026 K2PIXELS</span></div>
+</div></footer>
 
 <script>
-/* ── CURSOR ── */
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
-  setTimeout(() => {
-    cursorRing.style.left = e.clientX + 'px';
-    cursorRing.style.top = e.clientY + 'px';
-  }, 80);
+// ===== EDIT HERE: add image links or file paths =====
+const WHATSAPP = "233598958361";
+// Page backgrounds: hero = home page. The others fall back to hero if left empty.
+const IMAGES = { hero:"https://ik.imagekit.io/bzezlt2vr/k2pixels/IMG_8924.JPG.jpeg", portfolioBg:"", packagesBg:"", contactBg:"", aboutBg:"",
+  about:"", wedding:"", portrait:"", tip1:"", tip2:"", tip3:"" };
+const CATEGORIES = [["Weddings",""],["Pre-weddings",""],["Portraits",""],["Lifestyle",""],["Real estate",""],["Family & maternity",""]];
+const SESSIONS = ["","","",""];
+// ====================================================
+const $ = id => document.getElementById(id);
+const fill = (el, src) => { if (src) { el.style.backgroundImage = `url("${src}")`; el.textContent = ""; } };
+if (IMAGES.hero) $("top").style.setProperty("--hero", `url("${IMAGES.hero}")`);
+document.querySelectorAll("[data-img]").forEach(el => fill(el, IMAGES[el.dataset.img]));
+CATEGORIES.forEach(([name, src]) => {
+  const b = document.createElement("button"), p = document.createElement("span");
+  p.className = "ph"; fill(p, src);
+  b.append(p, name);
+  b.onclick = () => { show(name); location.hash = "portfolio"; };
+  $("tiles").append(b);
 });
-
-/* ── NAV SCROLL ── */
-window.addEventListener('scroll', () => {
-  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
-});
-
-/* ── MOBILE MENU ── */
-function toggleMobile() {
-  document.getElementById('mobileNav').classList.toggle('open');
-}
-
-/* ── PAGE NAVIGATION ── */
-function showPage(id) {
-  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-center a').forEach(a => {
-    a.classList.toggle('active', a.dataset.page === id);
-  });
-  window.scrollTo(0, 0);
-  if (id === 'gallery') renderGallery(currentFilter);
-  setTimeout(initReveal, 100);
-}
-
-/* ── HERO SLIDESHOW ── */
-let currentSlide = 0;
-const slides = document.querySelectorAll('.hero-slide');
-const dots = document.querySelectorAll('.hero-dot');
-function goSlide(n) {
-  slides[currentSlide].classList.remove('active');
-  dots[currentSlide].classList.remove('active');
-  currentSlide = (n + slides.length) % slides.length;
-  slides[currentSlide].classList.add('active');
-  dots[currentSlide].classList.add('active');
-}
-setInterval(() => goSlide(currentSlide + 1), 6000);
-
-/* ── GALLERY DATA ── */
-const galleryData = [
-  // ── Weddings ──
-  { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=85', cat: 'weddings', caption: 'Eternal Vows' },
-  { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700&q=85', cat: 'weddings', caption: 'Golden Hour Ceremony' },
-  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=85', cat: 'weddings', caption: 'Whispering Vows' },
-  { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=85', cat: 'weddings', caption: 'First Dance' },
-  { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700&q=85', cat: 'weddings', caption: 'Together Forever' },
-  { src: 'https://images.unsplash.com/photo-1550005809-91ad75fb315f?w=700&q=85', cat: 'weddings', caption: 'Bloom & Bliss' },
-  { src: 'https://images.unsplash.com/photo-1525772764200-be829a350797?w=700&q=85', cat: 'weddings', caption: 'Sacred Promise' },
-  { src: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=700&q=85', cat: 'weddings', caption: 'Bridal Grace' },
-
-  // ── Portraits ──
-  { src: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700&q=85', cat: 'portraits', caption: 'Strength & Grace' },
-  { src: 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=700&q=85', cat: 'portraits', caption: 'Quiet Power' },
-  { src: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=700&q=85', cat: 'portraits', caption: 'The Dreamer' },
-  { src: 'https://images.unsplash.com/photo-1516914943479-89db7d9ae7f2?w=700&q=85', cat: 'portraits', caption: 'Timeless' },
-  { src: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=85', cat: 'portraits', caption: 'Luminous' },
-  { src: 'https://images.unsplash.com/photo-1531927557220-a9e23c1e4794?w=700&q=85', cat: 'portraits', caption: 'Inner Light' },
-  { src: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=700&q=85', cat: 'portraits', caption: 'Soft Focus' },
-  { src: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=700&q=85', cat: 'portraits', caption: 'Modern Muse' },
-  { src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&q=85', cat: 'portraits', caption: 'Golden Soul' },
-
-  // ── Fashion ──
-  { src: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=700&q=85', cat: 'fashion', caption: 'Silk & Shadow' },
-  { src: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=700&q=85', cat: 'fashion', caption: 'Desert Reverie' },
-  { src: 'https://images.unsplash.com/photo-1552642986-ccb41e7059e7?w=700&q=85', cat: 'fashion', caption: 'Urban Elegance' },
-  { src: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&q=85', cat: 'fashion', caption: 'Avant Garde' },
-  { src: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700&q=85', cat: 'fashion', caption: 'Couture Dreams' },
-  { src: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=85', cat: 'fashion', caption: 'City Chic' },
-  { src: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&q=85', cat: 'fashion', caption: 'Velvet Hour' },
-  { src: 'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=700&q=85', cat: 'fashion', caption: 'Editorial Edge' },
-
-  // ── Corporate ──
-  { src: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=700&q=85', cat: 'corporate', caption: 'Executive Vision' },
-  { src: 'https://images.unsplash.com/photo-1444213232698-f89c9c2f0b6e?w=700&q=85', cat: 'corporate', caption: 'Brand Identity' },
-  { src: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=85', cat: 'corporate', caption: 'Leadership Portrait' },
-  { src: 'https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=700&q=85', cat: 'corporate', caption: 'Professional Edge' },
-  { src: 'https://images.unsplash.com/photo-1556157382-97eda2d62296?w=700&q=85', cat: 'corporate', caption: 'The Visionary' },
-  { src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=85', cat: 'corporate', caption: 'Creative Space' },
-];
-
-let currentFilter = 'all';
-let lightboxIndex = 0;
-let lightboxItems = [];
-
-function renderGallery(filter) {
-  currentFilter = filter;
-  const items = filter === 'all' ? galleryData : galleryData.filter(i => i.cat === filter);
-  lightboxItems = items;
-  const grid = document.getElementById('galleryGrid');
-  grid.innerHTML = items.map((item, idx) => `
-    <div class="photo-card" onclick="openLightbox(${idx})">
-      <img src="${item.src}" alt="${item.caption}" loading="lazy"/>
-      <div class="photo-overlay"><span class="photo-caption">${item.caption}</span></div>
-    </div>
-  `).join('');
-}
-
-function filterGallery(filter, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderGallery(filter);
-}
-
-/* ── LIGHTBOX ── */
-function openLightbox(idx) {
-  lightboxIndex = idx;
-  document.getElementById('lightboxImg').src = lightboxItems[idx].src;
-  document.getElementById('lightbox').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function lightboxNav(dir) {
-  lightboxIndex = (lightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
-  document.getElementById('lightboxImg').src = lightboxItems[lightboxIndex].src;
-}
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') lightboxNav(-1);
-  if (e.key === 'ArrowRight') lightboxNav(1);
-});
-
-/* ── SCROLL REVEAL ── */
-function initReveal() {
-  const els = document.querySelectorAll('.reveal:not(.visible)');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  els.forEach(el => observer.observe(el));
-}
-initReveal();
-
-/* ── COUNTER ANIMATION ── */
-function animateCounters() {
-  document.querySelectorAll('.stat-num[data-count]').forEach(el => {
-    const target = parseInt(el.dataset.count);
-    let current = 0;
-    const step = Math.max(1, Math.floor(target / 60));
-    const timer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = current + (el.dataset.count === '98' ? '%' : el.dataset.count === '7' ? '' : '');
-      if (current >= target) { el.textContent = target + (el.nextElementSibling?.textContent.includes('%') ? '' : ''); clearInterval(timer); }
-    }, 25);
-  });
-}
-const statsObserver = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting) { animateCounters(); statsObserver.disconnect(); }
-}, { threshold: 0.5 });
-const statsEl = document.querySelector('.stats-strip');
-if (statsEl) statsObserver.observe(statsEl);
-
-/* ── BOOKING WHATSAPP ── */
-function sendWhatsApp(e) {
+SESSIONS.forEach(src => { const d = document.createElement("div"); d.className = "ph"; fill(d, src); $("strip").append(d); });
+document.querySelectorAll("[data-pick]").forEach(a => a.onclick = () => $("type").value = a.dataset.pick);
+$("form").onsubmit = e => {
   e.preventDefault();
-  const name = (document.getElementById('bkFirstName').value + ' ' + document.getElementById('bkLastName').value).trim();
-  const phone = document.getElementById('bkPhone').value;
-  const type = document.getElementById('bkType').value;
-  const date = document.getElementById('bkDate').value;
-  const msg = document.getElementById('bkMessage').value;
-  const text = `Hello K2PIXELS! I'd like to book a session.\n\n*Name:* ${name || 'N/A'}\n*Phone:* ${phone || 'N/A'}\n*Session Type:* ${type || 'N/A'}\n*Date:* ${date || 'N/A'}\n*Message:* ${msg || 'N/A'}`;
-  window.open('https://wa.me/233201234567?text=' + encodeURIComponent(text), '_blank');
-}
-function submitBooking() {
-  alert('Thank you! We\'ll be in touch within 24 hours. ✦');
-}
+  const d = Object.fromEntries(new FormData(e.target));
+  const msg = `Hello K2PIXELS, I'd like to book.\nName: ${d.name}\nSession: ${d.type}\nDate: ${d.date}\nDetails: ${d.notes}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+// Portfolio page: 53 photo cards, one ["Category","image link or path"] each, ["Category","image link or path"]
+const PHOTOS = [
+  ["Weddings",""], ["Weddings","https://ik.imagekit.io/bzezlt2vr/k2pixels/382A9322.jpg?updatedAt=1797455194827"], ["Weddings",""], ["Weddings",""], ["Weddings",""], ["Weddings",""], ["Weddings",""], ["Weddings",""], ["Weddings",""],["Weddings",""],["Weddings",""],
+  ["Pre-weddings","https://ik.imagekit.io/bzezlt2vr/k2pixels/K2P_123A6375.jpg.jpeg?updatedAt=1797457540347"], ["Pre-weddings",""], ["Pre-weddings",""], ["Pre-weddings",""], ["Pre-weddings",""], ["Pre-weddings",""], ["Pre-weddings",""],["Pre-weddings",""],["Pre-weddings",""],
+  ["Portraits","https://ik.imagekit.io/bzezlt2vr/k2pixels/FD41.jpg"], ["Portraits",""], ["Portraits",""], ["Portraits",""], ["Portraits",""], ["Portraits",""], ["Portraits",""], ["Portraits",""],["Portraits",""],["Portraits",""],
+  ["Lifestyle",""], ["Lifestyle",""], ["Lifestyle",""], ["Lifestyle",""], ["Lifestyle",""], ["Lifestyle",""], ["Lifestyle",""],["Lifestyle",""],
+  ["Real estate",""], ["Real estate",""], ["Real estate",""], ["Real estate",""], ["Real estate",""],["Real estate",""],
+  ["Family & maternity","https://ik.imagekit.io/bzezlt2vr/k2pixels/DSC_3172.jpg?updatedAt=1797457515452"], ["Family & maternity",""], ["Family & maternity",""], ["Family & maternity",""], ["Family & maternity",""], ["Family & maternity",""], ["Family & maternity",""],["Family & maternity",""],["Family & maternity",""]
+];
+// Full-screen viewer: moves through the photos in the selected category
+let set = [], at = 0;
+const view = i => {
+  at = (i + set.length) % set.length;
+  $("big").src = set[at].dataset.src; $("big").alt = set[at].dataset.cat;
+  $("count").textContent = `${at + 1} of ${set.length}`;
+};
+const openViewer = b => {
+  set = [...document.querySelectorAll("#gallery button[data-src]")].filter(x => !x.hidden);
+  document.querySelector(".vnav").hidden = set.length < 2;
+  view(set.indexOf(b));
+  $("viewer").showModal();
+};
+$("prev").onclick = () => view(at - 1);
+$("next").onclick = () => view(at + 1);
+$("viewer").addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") view(at - 1);
+  if (e.key === "ArrowRight") view(at + 1);
+});
+let start = null;
+$("big").addEventListener("pointerdown", e => start = [e.clientX, e.clientY]);
+$("big").addEventListener("pointercancel", () => start = null);
+$("big").addEventListener("pointerup", e => {
+  if (!start) return;
+  const dx = e.clientX - start[0], dy = e.clientY - start[1];
+  start = null;
+  if (set.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) view(at + (dx < 0 ? 1 : -1));
+});
+const show = cat => {
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+  document.querySelectorAll("#gallery button").forEach(b => b.hidden = cat !== "All work" && b.dataset.cat !== cat);
+};
+PHOTOS.forEach(([cat, src]) => {
+  const b = document.createElement("button");
+  b.className = "ph"; b.dataset.cat = cat; b.textContent = cat; b.setAttribute("aria-label", cat + " photo"); fill(b, src);
+  if (src) b.dataset.src = src;
+  b.onclick = () => { if (src) openViewer(b); };
+  $("gallery").append(b);
+});
+["All work", ...CATEGORIES.map(c => c[0])].forEach(cat => {
+  const b = document.createElement("button");
+  b.dataset.cat = cat;
+  b.textContent = `${cat} ${PHOTOS.filter(p => cat === "All work" || p[0] === cat).length}`;
+  b.onclick = () => show(cat);
+  $("tabs").append(b);
+});
+show("All work");
+$("wa").href = `https://wa.me/${WHATSAPP}`;
+const route = () => {
+  const h = location.hash, page = h === "#portfolio" ? "page" : h === "#packages" ? "packs" : h === "#contact" ? "contact" : h === "#about" ? "about" : "home";
+  ["home", "page", "packs", "contact", "about"].forEach(id => $(id).hidden = id !== page);
+  if (page !== "home") scrollTo(0, 0); else document.getElementById(h.slice(1))?.scrollIntoView();
+};
+document.querySelectorAll("#ptabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#ptabs button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  ["wed", "oth"].forEach(id => $(id).hidden = id !== b.dataset.p);
+});
+// Others tab: ["Name", "image link or path", [package names]]
+[["Portraits","",["One outfit","Multiple outfits"]],
+ ["Lifestyle","",["Outdoor session","Location story"]],
+ ["Real estate","",["Interior shoot","Exterior and aerial"]],
+ ["Family & maternity","",["Maternity session","Family session"]]
+].forEach(([name, src, packs]) => {
+  const card = document.createElement("div");
+  card.innerHTML = `<div class="ph">Photo</div><h3>${name}</h3><button class="btn">See packages</button>`;
+  fill(card.firstChild, src);
+  card.querySelector("button").onclick = () => {
+    $("detail").innerHTML = `<h2>${name}</h2>` + packs.map(n => `<details><summary>${n}<span>Price on request</span></summary><p>List what’s included, hours and delivery time.</p></details>`).join("") + `<a class="btn" href="#book">Enquire</a>`;
+    $("detail").querySelector("a").onclick = () => $("type").value = name;
+    $("detail").scrollIntoView();
+  };
+  $("cats").append(card);
+  if (![...$("type").options].some(o => o.value === name)) $("type").add(new Option(name));
+});
+// ===== EDIT: client contact details =====
+const INFO = { email: "K2pixels@gmail.com", instagram: "K2pixels", website: "K2pixels.com", place: "Accra, Ghana" };
+$("cphone").textContent = "+" + WHATSAPP; $("cphone").href = "tel:+" + WHATSAPP;
+$("cemail").textContent = INFO.email; $("cemail").href = "mailto:" + INFO.email;
+$("cweb").textContent = INFO.website; $("cweb").href = "https://" + INFO.website.toLowerCase();
+$("cinsta").textContent = "@" + INFO.instagram; $("cinsta").href = "https://instagram.com/" + INFO.instagram;
+$("cplace").textContent = INFO.place; $("cmap").href = "https://maps.google.com/?q=" + encodeURIComponent(INFO.place);
+$("cform").onsubmit = e => {
+  e.preventDefault();
+  const msg = "Hello K2PIXELS! I'd like to book a session.\n\n" + [...new FormData(e.target)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  if (e.submitter?.value === "wa") window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+  else location.href = `mailto:${INFO.email}?subject=Enquiry&body=${encodeURIComponent(msg)}`;
+};
+// ===== EDIT: social links =====
+const SOCIAL = {
+  instagram: "https://instagram.com/" + INFO.instagram,
+  "facebook-f": "https://facebook.com/",
+  tiktok: "https://tiktok.com/",
+  whatsapp: "https://wa.me/" + WHATSAPP
+};
+Object.entries(SOCIAL).forEach(([k, url]) => $("s-" + k).href = url);
+// Splash screen: plays once per visit
+(() => {
+  const sp = $("splash");
+  let seen = false;
+  try { seen = sessionStorage.getItem("k2splash"); sessionStorage.setItem("k2splash", "1"); } catch (e) {}
+  if (seen) return sp.remove();
+  document.body.style.overflow = "hidden";
+  setTimeout(() => sp.classList.add("out"), 2900);
+  setTimeout(() => { sp.remove(); document.body.style.overflow = ""; }, 3900);
+})();
+[["banner","portfolioBg"],["banner2","packagesBg"],["banner3","contactBg"],["banner4","aboutBg"]].forEach(([id, key]) => {
+  const src = IMAGES[key] || IMAGES.hero;
+  if (src) $(id).style.setProperty("--hero", `url("${src}")`);
+});
+addEventListener("hashchange", route);
+route();
+// Background motion: scroll depth and mouse follow
+(() => {
+  const root = document.documentElement.style;
+  if ($("splash")) { root.setProperty("--wait", "2.9s"); setTimeout(() => root.removeProperty("--wait"), 6000); }
+  addEventListener("scroll", () => root.setProperty("--sy", Math.min(scrollY, innerHeight) * .25 + "px"), { passive: true });
+  if (matchMedia("(pointer:fine)").matches) addEventListener("pointermove", e => {
+    root.setProperty("--mx", (.5 - e.clientX / innerWidth) * 24 + "px");
+    root.setProperty("--my", (.5 - e.clientY / innerHeight) * 24 + "px");
+  });
+})();
 </script>
 </body>
 </html>
